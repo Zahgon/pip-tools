@@ -126,7 +126,7 @@ class OutputWriter:
         self.emit_options = emit_options
 
     def _sort_key(self, ireq: InstallRequirement) -> tuple[bool, str]:
-        return (not ireq.editable, key_from_ireq(ireq))
+        pass
 
     def write_header(self) -> Iterator[str]:
         if self.emit_header:
@@ -344,7 +344,7 @@ class _LineWriter(_t.Protocol):
 
 
 def _dry_run_line_writer(line: str) -> None:
-    log.log(line)
+    pass
 
 
 class _FileLineWriter:

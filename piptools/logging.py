@@ -61,9 +61,7 @@ class LogContext:
 
     def reset(self) -> None:
         """Reset logger to initial state."""
-        self.verbosity = self._initial_verbosity
-        self.current_indent = self._initial_indent
-        self._indent_width = self._initial_indent_width
+        pass
 
 
 log = LogContext()

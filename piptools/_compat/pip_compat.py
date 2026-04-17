@@ -86,7 +86,7 @@ class FileLink(Link):  # type: ignore[misc]
     @property
     def file_path(self) -> str:
         # overriding the actual property to bypass some validation
-        return self._url
+        pass
 
 
 def parse_requirements(
@@ -132,7 +132,7 @@ def parse_requirements(
 
 def _rewrite_comes_from_to_hardcoded_stdin_value(_: str, /) -> str:
     """Produce the hardcoded ``comes_from`` value for stdin."""
-    return "-r -"
+    pass
 
 
 def _relativize_comes_from_location(original_comes_from: str, /) -> str:
@@ -145,26 +145,7 @@ def _relativize_comes_from_location(original_comes_from: str, /) -> str:
     The ``-r`` or ``-c`` qualifier is retained, the path is relativized
     with respect to the CWD, and the path is converted to posix style.
     """
-    # require `-r` or `-c` as the source
-    if not original_comes_from.startswith(("-r ", "-c ")):
-        return original_comes_from
-
-    # split on the space
-    prefix, space_sep, suffix = original_comes_from.partition(" ")
-
-    # if the value part is a remote URI for pip, return the original
-    if _is_remote_pip_uri(suffix):
-        return original_comes_from
-
-    file_path = pathlib.Path(suffix)
-
-    # if the path was not absolute, normalize to posix-style and finish processing
-    if not file_path.is_absolute():
-        return f"{prefix} {file_path.as_posix()}"
-
-    # make it relative to the current working dir
-    suffix = relative_to_walk_up(file_path, pathlib.Path.cwd()).as_posix()
-    return f"{prefix}{space_sep}{suffix}"
+    pass
 
 
 def _normalize_comes_from_location(original_comes_from: str, /) -> str:
@@ -178,20 +159,7 @@ def _normalize_comes_from_location(original_comes_from: str, /) -> str:
     The ``-r`` or ``-c`` qualifier is retained, and the path is converted to
     posix style.
     """
-    # require `-r` or `-c` as the source
-    if not original_comes_from.startswith(("-r ", "-c ")):
-        return original_comes_from
-
-    # split on the space
-    prefix, space_sep, suffix = original_comes_from.partition(" ")
-
-    # if the value part is a remote URI for pip, return the original
-    if _is_remote_pip_uri(suffix):
-        return original_comes_from
-
-    # convert to a posix-style path
-    suffix = pathlib.Path(suffix).as_posix()
-    return f"{prefix}{space_sep}{suffix}"
+    pass
 
 
 def _is_remote_pip_uri(value: str) -> bool:
@@ -201,8 +169,7 @@ def _is_remote_pip_uri(value: str) -> bool:
 
     The test is performed by trying a URL parse and reading the scheme.
     """
-    scheme = urllib.parse.urlsplit(value).scheme
-    return scheme in {"file", "http", "https"}
+    pass
 
 
 def create_wheel_cache(cache_dir: str, format_control: str | None = None) -> WheelCache:

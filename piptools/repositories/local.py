@@ -59,11 +59,11 @@ class LocalRequirementsRepository(BaseRepository):
 
     @property
     def finder(self) -> PackageFinder:
-        return self.repository.finder
+        pass
 
     @property
     def session(self) -> PipSession:
-        return self.repository.session
+        pass
 
     @property
     def command(self) -> InstallCommand:

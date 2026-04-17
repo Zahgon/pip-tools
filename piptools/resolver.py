@@ -238,9 +238,7 @@ class LegacyResolver(BaseResolver):
 
     @property
     def constraints(self) -> set[InstallRequirement]:
-        return set(
-            self._group_constraints(chain(self.our_constraints, self.their_constraints))
-        )
+        pass
 
     def resolve(self, max_rounds: int = 10) -> set[InstallRequirement]:
         r"""

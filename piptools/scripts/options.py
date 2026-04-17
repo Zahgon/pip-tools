@@ -28,13 +28,7 @@ def help_option(*, epilog: str | None = None) -> _t.Callable[[_FC], _FC]:
 
     def show_help(ctx: click.Context, param: click.Parameter, value: bool) -> None:
         """Callback that print the help page on ``<stdout>`` and exits."""
-        if value and not ctx.resilient_parsing:
-            click.echo(ctx.get_help(), color=ctx.color)
-            if epilog is not None:
-                formatter = ctx.make_formatter()
-                formatter.write_text(epilog)
-                click.echo("\n" + formatter.getvalue().rstrip("\n"), color=ctx.color)
-            ctx.exit()
+        pass
 
     return click.option(  # type: ignore[return-value]
         "-h",

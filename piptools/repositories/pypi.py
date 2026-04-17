@@ -112,11 +112,11 @@ class PyPIRepository(BaseRepository):
 
     @property
     def session(self) -> PipSession:
-        return self._session
+        pass
 
     @property
     def finder(self) -> PackageFinder:
-        return self._finder
+        pass
 
     def _clear_finder_cache(self) -> None:
         """Clear the cache of installation candidates."""
@@ -452,11 +452,11 @@ class PyPIRepository(BaseRepository):
 
         def _wheel_supported(self: Wheel, tags: list[Tag]) -> bool:
             # Ignore current platform. Support everything.
-            return True
+            pass
 
         def _wheel_support_index_min(self: Wheel, tags: list[Tag]) -> int:
             # All wheels are equal priority for sorting.
-            return 0
+            pass
 
         original_wheel_supported = Wheel.supported
         original_support_index_min = Wheel.support_index_min
@@ -519,4 +519,4 @@ def open_local_or_remote_file(link: Link, session: Session) -> Iterator[FileStre
 
 
 def candidate_version(candidate: InstallationCandidate) -> _BaseVersion:
-    return candidate.version
+    pass

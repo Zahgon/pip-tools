@@ -27,9 +27,7 @@ def _implementation_name() -> str:
     Similar to PEP 425, however the minor version is separated from the major to
     differentiate "3.10" and "31.0".
     """
-    implementation_name = platform.python_implementation().lower()
-    implementation = _PEP425_PY_TAGS.get(implementation_name, "??")
-    return "{}{}.{}".format(implementation, *sys.version_info)
+    pass
 
 
 class CorruptCacheError(PipToolsError):
@@ -84,12 +82,7 @@ class DependencyCache:
         The dictionary that is the actual in-memory cache.  This property
         lazily loads the cache from disk.
         """
-        if self._cache is None:
-            try:
-                self._cache = read_cache_file(self._cache_file)
-            except FileNotFoundError:
-                self._cache = {}
-        return self._cache
+        pass
 
     def as_cache_key(self, ireq: InstallRequirement) -> CacheKey:
         """
@@ -106,12 +99,7 @@ class DependencyCache:
 
         ("ipython", "2.1.0[nbconvert,notebook]")
         """
-        name, version, extras = as_tuple(ireq)
-        if not extras:
-            extras_string = ""
-        else:
-            extras_string = f"[{','.join(extras)}]"
-        return name, f"{version}{extras_string}"
+        pass
 
     def write_cache(self) -> None:
         """Write the cache to disk as JSON."""
@@ -148,8 +136,7 @@ class DependencyCache:
         This is typically no problem if you use this function after the entire
         dependency tree is resolved.
         """
-        ireqs_as_cache_values = [self.as_cache_key(ireq) for ireq in ireqs]
-        return self._reverse_dependencies(ireqs_as_cache_values)
+        pass
 
     def _reverse_dependencies(
         self, cache_keys: Iterable[tuple[str, str]]
@@ -172,10 +159,4 @@ class DependencyCache:
              'pyflakes': ['flake8']}
 
         """
-        # First, collect all the dependencies into a sequence of (parent, child)
-        # tuples, like [('flake8', 'pep8'), ('flake8', 'mccabe'), ...]
-        return lookup_table_from_tuples(
-            (key_from_req(Requirement(dep_name)), name)
-            for name, version_and_extras in cache_keys
-            for dep_name in self.cache[name][version_and_extras]
-        )
+        pass
